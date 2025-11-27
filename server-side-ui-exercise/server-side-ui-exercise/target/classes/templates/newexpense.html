@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{/layout.html}">
+<head></head>
+    <body>
+        <div layout:fragment="contents">
+            <section class="expenseList">
+                <form action="/expenses.action" method="post" enctype="application/x-www-form-urlencoded">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description" required>
+
+                    <label for="date">Date (dd/mm/yyyy eg. 23/02/2023</label>
+                    <input type="text" name="date" id="date" required>
+
+                    <label for="amount">Amount (no cents allowed)</label>
+                    <input type="number" name="amount" id="amount" required>
+
+                    <input id="submit" value="Submit" type="submit">
+                </form>
+            </section>
+        </div>
+    </body>
+</html>

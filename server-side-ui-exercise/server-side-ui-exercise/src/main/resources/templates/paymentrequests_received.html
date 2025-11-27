@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{/layout.html}">
+<head></head>
+<body>
+<div layout:fragment="contents">
+    <section class="paymentsList">
+        <h2>People that you owe</h2>
+        <p id="no_payment_requests_received" th:if="${#lists.isEmpty(requestsReceived)}">You don't owe anyone anything!</p>
+
+        <div class="banana" th:unless="${#lists.isEmpty(requestsReceived)}">
+            <div>
+                <label>Who</label>
+                <th:block th:each="request: ${requestsReceived}">
+                    <p th:id="${'date_' + request.expenseId}">
+                        <span th:text="${request.personRequestingPayment.name}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>What</label>
+                <th:block th:each="request: ${requestsReceived}">
+                    <p th:id="${'date_' + request.expenseId}">
+                        <span th:text="${request.description}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>Due In (Days)</label>
+                <th:block th:each="request: ${requestsReceived}">
+                    <p th:id="${'date_' + request.expenseId}">
+                        <span th:text="${request.daysLeftToPay}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>How Much</label>
+                <th:block th:each="request: ${requestsReceived}">
+                    <p th:id="${'date_' + request.expenseId}">
+                        <span th:text="${request.amountToPay}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div id="paid_1">
+                <th:block th:each="request: ${requestsReceived}">
+                    <form action="/payment.action" method="post" enctype="application/x-www-form-urlencoded">
+                        <input type="hidden" name="pid" th:value="${request.id}">
+                        <input type="hidden" name="eid" th:value="${request.expenseId}">
+                        <input type="hidden" name="who" th:value="${request.personWhoShouldPayBack}">
+                        <input type="hidden" name="date" th:value="${request.dueDate}">
+                        <input type="hidden" name="amount" th:value="${request.amountToPay}">
+                        <input type="submit" name="pay" value="Pay" th:if="${!request.isPaid}">
+                        <span id="paid_2" style="color: green;" th:unless="${!request.isPaid}">✔️</span>
+                    </form>
+                </th:block>
+            </div>
+        </div>
+        <hr/>
+        <div class="total-buns">
+            <div class="apples">
+                <label>Total Expenses</label>
+                <p id="grand_total">
+                    <span th:text="${total}">ZAR 120</span>
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+
+</html>

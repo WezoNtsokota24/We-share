@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{/layout.html}">
+<head></head>
+<body>
+    <div layout:fragment="contents">
+        <section class="paymentsList">
+            <h2>People that owe me</h2>
+            <p id="no_payment_requests_sent" th:if="${#lists.isEmpty(requestsSent)}">Nobody owes you anything!</p>
+
+            <div class="requestsSent" th:unless="${#lists.isEmpty(requestsSent)}">
+                <div>
+                    <label>Who</label>
+                    <th:block th:each="request: ${requestsSent}">
+                        <p th:id="${'date_' + request.id}">
+                            <span th:text="${request.personWhoShouldPayBack.name}">05/09/2022</span>
+                        </p>
+                    </th:block>
+                </div>
+                <div>
+                    <label>What</label>
+                    <th:block th:each="request: ${requestsSent}">
+                        <p th:id="${'amount_' + request.id}">
+                            <span th:text="${request.description}">Lunch</span>
+                        </p>
+                    </th:block>
+                </div>
+                <div>
+                    <label>Due In (Days)</label>
+                    <th:block th:each="request: ${requestsSent}">
+                        <p th:id="${'amount_' + request.id}">
+                            <span th:text="${request.daysLeftToPay}">ZAR 120</span>
+                        </p>
+                    </th:block>
+                </div>
+                <div>
+                    <label>How Much</label>
+                    <th:block th:each="request: ${requestsSent}">
+                        <p th:id="${'request_' + request.id}">
+                            <span th:text="${request.amountToPay}">ZAR 120</span>
+                        </p>
+                    </th:block>
+                </div>
+            </div>
+            <hr/>
+            <div class="grapes">
+                <label>Total Expenses</label>
+                <p id="grand_total">
+                    <span th:text="${total}">ZAR 120</span>
+                </p>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

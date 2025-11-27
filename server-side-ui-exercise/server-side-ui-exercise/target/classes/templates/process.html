@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{/layout.html}">
+<head></head>
+<body>
+<div layout:fragment="contents">
+
+    <section>
+        <div>
+            <h2>Stuff</h2>
+            <div class="flex123">
+                <label>Date</label>
+                <p id="expense_date">
+                    <span th:text="${requestsToSend.date}">Lunch</span>
+                </p>
+            </div>
+            <div class="flex123">
+                <label>Description</label>
+                <p id="expense_description">
+                    <span th:text="${requestsToSend.description}">Lunch</span>
+                </p>
+            </div>
+            <div class="flex123">
+                <label>Amount</label>
+                <p id="expense_amount">
+                    <span th:text="${requestsToSend.amount}">Lunch</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <input type="hidden" name="id" th:value="${requestsToSend.id}">
+        <div class="carrots">
+            <div>
+                <label>Who</label>
+                <th:block th:each="sentrequest: ${requestsSent}">
+                    <p th:id="${'paymentrequest_who_' + sentrequest.id}"
+                       th:if="${requestsToSend.id.equals(sentrequest.expenseId)}">
+                        <span th:text="${sentrequest.personWhoShouldPayBack.name}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>Due</label>
+                <th:block th:each="sentrequest: ${requestsSent}">
+                    <p th:id="${'paymentrequest_date_' + sentrequest.id}"
+                       th:if="${requestsToSend.id.equals(sentrequest.expenseId)}">
+                        <span th:text="${sentrequest.DueDate}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>Paid?</label>
+                <th:block th:each="sentrequest: ${requestsSent}">
+                    <p th:id="${'paymentrequest_paid_' + sentrequest.id}"
+                       th:if="${requestsToSend.id.equals(sentrequest.expenseId)}">
+                        <span th:if="${sentrequest.isPaid}">Yes</span>
+                        <span th:if="${!sentrequest.isPaid}">No</span>
+                    </p>
+                </th:block>
+            </div>
+            <div>
+                <label>How Much</label>
+                <th:block th:each="sentrequest: ${requestsSent}">
+                    <p th:id="${'paymentrequest_amount_' + sentrequest.id}"
+                       th:if="${requestsToSend.id.equals(sentrequest.expenseId)}">
+                        <span th:text="${sentrequest.AmountToPay}">05/09/2022</span>
+                    </p>
+                </th:block>
+            </div>
+        </div>
+        <hr/>
+        <div class="total-chips">
+            <label>Total Expenses</label>
+            <p id="grand_total">
+                <span th:text="${total}">ZAR 120</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="process2">
+        <form th:action="@{/paymentrequest.action(expenseId=${requestsToSend.id})}" method="post" enctype="application/x-www-form-urlencoded">
+            <label for="email">The email address of the person that should pay you</label>
+            <input type="email" name="email" id="email" required>
+
+            <label for="amount">The amount they should pay (maximum <span th:text="${requestsToSend.amount}">1</span>)</label>
+            <input type="number" name="amount" id="amount" required>
+
+            <label for="due_date">By when must this claim be settled (dd/mm/yyyy)</label>
+            <input type="text" name="date" id="due_date" required>
+
+            <input id="submit" value="Submit" type="submit">
+        </form>
+    </section>
+</div>
+</body>
+</html>
